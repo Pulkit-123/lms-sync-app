@@ -13,6 +13,9 @@ Item kinds:
                    links.classify — the file itself, or a PDF snapshot of the page
   submission-file  a file the student (or their group) turned in
   submission-text  an online-text submission, saved as .html
+
+Files attached to announcements aren't part of the course page; they come from
+the Announcements forum and are listed as one extra "Announcements" section.
 """
 from __future__ import annotations
 
@@ -26,6 +29,8 @@ import download
 import moodle_client
 
 SUBMISSIONS_SECTION_ID = "submissions"
+# Kept by default: switched off only by listing this id in a selection's `excluded`.
+ANNOUNCEMENTS_SECTION_ID = "announcements"
 
 
 @dataclass
@@ -221,10 +226,64 @@ def sections_from(contents: list[dict], assigns: dict[int, dict]) -> list[Sectio
     return ordered
 
 
+def announcement_forums(contents: list[dict]) -> list[dict]:
+    return [
+        mod
+        for section in contents
+        for mod in section.get("modules", [])
+        if mod.get("modname") == "forum" and "announcement" in mod.get("name", "").lower() and mod.get("uservisible") is not False
+    ]
+
+
+def announcement_items(forum: dict, discussion: dict) -> list[Item]:
+    """The files of one announcement: attached to it, or embedded in its text (pure)."""
+    files = list({
+        f["fileurl"]: f
+        for field_name in ("attachments", "messageinlinefiles")
+        for f in discussion.get(field_name) or []
+        if f.get("fileurl") and f.get("filename")
+    }.values())
+    subject = download.clean_text(discussion.get("name") or discussion.get("subject") or "Announcement")
+    names = _local_names(subject, [f["filename"] for f in files])
+    return [
+        Item(
+            key=f"ann:{discussion['discussion']}:{name}",
+            name=name,
+            size=f.get("filesize", 0),
+            timemodified=f.get("timemodified", 0),
+            kind="file",
+            module_id=forum["id"],
+            module_name=subject,
+            modname="forum",
+            fileurl=f["fileurl"],
+            note=f"From the announcement “{subject}”",
+        )
+        for f, name in zip(files, names)
+    ]
+
+
+def _announcement_files(contents: list[dict]) -> list[Item]:
+    items = []
+    for forum in announcement_forums(contents):
+        try:
+            discussions = moodle_client.get_forum_discussions(forum["instance"])
+        except (moodle_client.NoTokenError, moodle_client.InvalidTokenError):
+            raise
+        except Exception:  # noqa: BLE001 — an unreadable forum shouldn't hide the course's other files
+            continue
+        for discussion in discussions:
+            items.extend(announcement_items(forum, discussion))
+    return items
+
+
 def fetch(course_id: int) -> list[Section]:
     contents = moodle_client.get_course_contents(course_id)
     assigns = {a["cmid"]: a for a in moodle_client.get_assignments(course_id)}
     sections = sections_from(contents, assigns)
+
+    announced = _announcement_files(contents)
+    if announced:
+        sections.append(Section(id=ANNOUNCEMENTS_SECTION_ID, name="Announcements", items=announced))
 
     submissions = _submission_items(assigns)
     if submissions:

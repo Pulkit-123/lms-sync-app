@@ -298,19 +298,24 @@ const trashName = () => S.os === "windows" ? "Recycle Bin" : "Trash";
 /* ---- selection model: course | sections | items, minus excluded ---- */
 const parentOf = sid => S.detail?.sections.find(s => s.id === sid)?.parent || "";
 const childrenOf = sid => S.detail.sections.filter(s => s.parent === sid);
-const covered = sid => S.sel.course || S.sel.sections.includes(sid) || S.sel.sections.includes(parentOf(sid));  // a ticked section covers its subsections
+const ANN = "announcements";  // files attached to announcements: kept unless this id is in `excluded`
+const covered = sid => sid === ANN ? !S.sel.excluded.includes(ANN)
+  : S.sel.course || S.sel.sections.includes(sid) || S.sel.sections.includes(parentOf(sid));  // a ticked section covers its subsections
 const isSel = (item, sid) => !S.sel.excluded.includes(item.key) && (covered(sid) || S.sel.items.includes(item.key));
 const without = (arr, keys) => arr.filter(k => !keys.includes(k));
 
 function setCourse(on) {
-  S.sel = on ? { ...S.sel, course: true, excluded: [] } : { course: false, sections: [], items: [], excluded: [] };
+  S.sel = on ? { ...S.sel, course: true, excluded: [] } : { course: false, sections: [], items: [], excluded: [ANN] };
 }
 function setSection(sec, on) {
   const family = [sec, ...childrenOf(sec.id)], ids = family.map(s => s.id);
   const keys = family.flatMap(s => s.items.map(i => i.key));
   S.sel.items = without(S.sel.items, keys);
   S.sel.sections = without(S.sel.sections, ids);
-  if (on) {
+  if (sec.id === ANN) {
+    S.sel.excluded = without(S.sel.excluded, [ANN, ...keys]);
+    if (!on) S.sel.excluded.push(ANN);
+  } else if (on) {
     S.sel.sections.push(sec.id);
     S.sel.excluded = without(S.sel.excluded, keys);
   } else {
@@ -439,6 +444,16 @@ $("#list").addEventListener("toggle", e => {
 /* ---- course detail ---- */
 const backButton = '<button class="back" data-back>← All courses</button>';
 
+// Sections start open; the ones you close are remembered per course in this browser.
+const closedKey = id => `lms-closed-${id}`;
+function closedSections(id) {
+  try { return new Set(JSON.parse(localStorage.getItem(closedKey(id))) || []); } catch (e) { return new Set(); }
+}
+function rememberSections() {
+  const closed = S.detail.sections.map(s => s.id).filter(sid => !S.open.has(sid));
+  try { localStorage.setItem(closedKey(S.current), JSON.stringify(closed)); } catch (e) {}
+}
+
 async function openCourse(id) {
   S.current = id; S.result = null; S.detail = null; S.filesError = null;
   S.board = null; S.boardError = null; S.boardLoading = false; S.openAnn = new Set();
@@ -452,8 +467,8 @@ async function openCourse(id) {
     if (S.current !== id) return;  // user already clicked another course
     S.detail = d;
     S.sel = { course: false, sections: [], items: [], excluded: [], ...d.selection };
-    const total = d.sections.reduce((n, s) => n + s.items.length, 0);
-    S.open = new Set(total <= 40 ? d.sections.map(s => s.id) : []);
+    const closed = closedSections(id);
+    S.open = new Set(d.sections.map(s => s.id).filter(sid => !closed.has(sid)));
   } catch (e) { if (S.current !== id) return; S.filesError = e.message; }
   if (S.tab === "files") renderDetail();
 }
@@ -656,11 +671,11 @@ function boardHtml() {
       <div class="row"><b>Announcements</b>${unread ? `<span class="count">${unread} unread</span>` : ""}<span class="spacer"></span>
         ${unread ? '<button id="readAll">Mark all read</button>' : ""}</div>
       ${b.announcements.map(a => `<details class="ann ${a.unread ? "unread" : ""}" data-ann="${a.id}" ${S.openAnn.has(a.id) ? "open" : ""}>
-        <summary>${a.unread ? '<span class="unreaddot" title="unread"></span>' : ""}<span class="nm">${esc(a.subject)}</span>
+        <summary>${a.unread ? '<span class="unreaddot" title="unread"></span>' : ""}<span class="nm">${esc(a.subject)}</span>${a.files.length ? `<span class="muted" style="font-size:12px" title="${esc(a.files.map(f => f.name).join(", "))}">📎 ${a.files.length}</span>` : ""}
           <span class="muted" style="font-size:12px">${esc(a.author)} · ${esc(fmtWhen(a.posted))}</span></summary>
         <div class="indented"><div class="annbody">${esc(a.text)}</div>
           ${webLinks(a.links)}
-          ${a.attachments.length ? `<div class="muted" style="margin-top:6px">Attached (open on Moodle): ${a.attachments.map(esc).join(", ")}</div>` : ""}
+          ${a.files.length ? `<div class="muted" style="margin-top:6px">Attached files</div>${fileRows(a.files)}` : ""}
           <div style="margin-top:6px">${extLink(a.url, "↗ open on Moodle")}</div></div>
       </details>`).join("") || '<div class="muted" style="margin-top:8px">No announcements yet.</div>'}
     </div>`;
@@ -958,6 +973,7 @@ $("#detail").addEventListener("toggle", e => {
   }
   const sid = e.target.dataset?.sid; if (sid === undefined) return;
   e.target.open ? S.open.add(sid) : S.open.delete(sid);
+  rememberSections();
 }, true);
 
 $("#detail").addEventListener("click", async e => {

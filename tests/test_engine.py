@@ -157,10 +157,32 @@ class EngineTest(unittest.TestCase):
 
     def test_unticking_never_deletes_and_nothing_ticked_does_nothing(self):
         engine.sync_course(CID)
-        self.select()
+        self.select(excluded=["announcements"])
         s = engine.sync_course(CID)
         self.assertEqual(s.skipped, "nothing ticked")
         self.assertTrue((self.dest / "Slides.pdf").exists())
+
+    def test_announcement_files_come_by_default_and_can_be_switched_off(self):
+        forum = {"id": 30, "modname": "forum", "name": "Announcements", "instance": 3}
+        attached = {"filename": "Instructions.pdf", "fileurl": "https://x/ann", "filesize": 10, "timemodified": 1}
+        posts = [{"discussion": 7, "name": "Paper", "attachments": [attached], "messageinlinefiles": [attached]},
+                 {"discussion": 8, "name": "No files here"}]
+        announced = [i for d in posts for i in catalog.announcement_items(forum, d)]
+        self.assertEqual([(i.key, i.name) for i in announced], [("ann:7:Instructions.pdf", "Instructions.pdf")])
+        self.sections.append(catalog.Section(catalog.ANNOUNCEMENTS_SECTION_ID, "Announcements", announced))
+
+        self.select(sections=["s1"], excluded=["announcements"])
+        self.assertEqual(engine.sync_course(CID).new, ["Slides.pdf"])
+        self.select(course=True, excluded=["announcements"])  # switched off beats "whole course"
+        self.assertEqual(engine.sync_course(CID).new, [])
+        self.select(sections=["s1"])  # never mentioned: kept
+        self.assertEqual(engine.sync_course(CID).new, ["Instructions.pdf"])
+
+    def test_one_announcement_file_can_be_fetched_from_its_announcement(self):
+        a = item("ann:7:Notes.pdf", "Notes.pdf", modname="forum")
+        self.sections.append(catalog.Section(catalog.ANNOUNCEMENTS_SECTION_ID, "Announcements", [a]))
+        self.select(excluded=["announcements"])
+        self.assertEqual(engine.fetch_item(CID, a.key).new, ["Notes.pdf"])
 
     def test_only_ticked_section_is_downloaded(self):
         self.sections = [

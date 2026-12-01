@@ -62,13 +62,15 @@ class Summary:
 
 
 def is_selected(item: catalog.Item, section_id: str, sel: dict, parent_id: str = "") -> bool:
-    """A ticked section covers its nested subsections too."""
+    """A ticked section covers its nested subsections too. Announcement files
+    are the exception: kept unless that section itself was switched off."""
     if item.key in sel["excluded"]:
         return False
-    return bool(
-        sel["course"] or section_id in sel["sections"] or (parent_id and parent_id in sel["sections"])
-        or item.key in sel["items"]
-    )
+    if section_id == catalog.ANNOUNCEMENTS_SECTION_ID:
+        covered = section_id not in sel["excluded"]
+    else:
+        covered = sel["course"] or section_id in sel["sections"] or (parent_id and parent_id in sel["sections"])
+    return bool(covered or item.key in sel["items"])
 
 
 def _unique_path(dest: Path, name: str, module_name: str) -> Path:
@@ -218,7 +220,8 @@ def _make_plan(course_id: int, only: str = "") -> _Plan:
     if not cfg["folder"]:
         summary.skipped = "no folder chosen"
         return plan
-    if not state.has_selection(cfg["selection"]):
+    # With nothing ticked there can still be announcement files (kept by default).
+    if not state.has_selection(cfg["selection"]) and catalog.ANNOUNCEMENTS_SECTION_ID in cfg["selection"]["excluded"]:
         summary.skipped = "nothing ticked"
         return plan
     try:
@@ -465,7 +468,7 @@ def fetch_item(course_id: int, item_key: str) -> Summary:
 
 def sync_all() -> list[Summary]:
     """Every course in the syncing list, sharing one headless browser session."""
-    ids = sorted(cid for cid, cfg in state.all_courses().items() if state.is_syncing(cfg) and state.has_selection(cfg["selection"]))
+    ids = sorted(cid for cid, cfg in state.all_courses().items() if state.is_syncing(cfg))
     with ExitStack() as stack:
         for cid in ids:  # sorted: every caller takes the locks in the same order
             stack.enter_context(_course_lock(cid))

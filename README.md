@@ -4,6 +4,8 @@ An **unofficial** desktop helper for ISB students using Moodle (`elearn.isb.edu`
 It runs on your own computer (macOS or Windows) and opens in Google Chrome.
 
 - **Files** — pick courses, sections or single files; new ones download into your folders every day
+- **Announcement attachments** — files attached to announcements are listed under “Announcements” in the Files
+  tab and downloaded with the course (untick that section to skip them), or one by one from the announcement.
 - **Announcements & deadlines** — with your submission status, assignment instructions and files, your own notes
 - **Calendar** — every course's deadlines in one side panel
 - **Chrome extension** — saves links, SharePoint files and locked PDFs using your own sign-in, and adds any open page to a course

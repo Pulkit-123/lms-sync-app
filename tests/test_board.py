@@ -112,6 +112,14 @@ class RefreshTest(unittest.TestCase):
         board.mark_read(self.CID, None)
         self.assertEqual(board.counts(state.get_course(self.CID)["board"])["unread"], 0)
 
+    def test_announcement_files_are_listed_with_whether_they_are_saved(self):
+        self.discussions = [{**self.discussion(1, "Paper"),
+                             "attachments": [{"filename": "Brief.pdf", "fileurl": "https://x/b", "filesize": 1, "timemodified": 1}]}]
+        self.assertEqual(board.refresh(self.CID)["announcements"][0]["files"],
+                         [{"key": "ann:1:Brief.pdf", "name": "Brief.pdf", "saved": False}])
+        state.update_course(self.CID, lambda c: c["downloaded"].__setitem__("ann:1:Brief.pdf", {"saved_as": "Brief.pdf"}))
+        self.assertTrue(board.refresh(self.CID)["announcements"][0]["files"][0]["saved"])
+
     def test_hidden_assignment_stays_tracked_and_one_failing_source_does_not_sink_the_rest(self):
         board.refresh(self.CID)
         self.assignments = []

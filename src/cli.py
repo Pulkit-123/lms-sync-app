@@ -53,7 +53,8 @@ def cmd_ui(args) -> None:
 
 def cmd_sync(args) -> list[engine.Summary]:
     ids = [int(i) for i in args.course_ids] or [
-        cid for cid, cfg in state.all_courses().items() if cfg["folder"] and state.has_selection(cfg["selection"])
+        cid for cid, cfg in state.all_courses().items()
+        if cfg["folder"] and (state.is_syncing(cfg) or state.has_selection(cfg["selection"]))
     ]
     if not ids:
         print("Nothing to sync yet — open the UI (`cli.py ui`), choose a folder for a course and tick what you want.")

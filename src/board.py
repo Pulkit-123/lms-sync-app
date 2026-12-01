@@ -271,15 +271,9 @@ def _described_activities(contents: list[dict]) -> list[dict]:
 
 
 def _announcements(contents: list[dict]) -> list[dict]:
-    forums = [
-        mod["instance"]
-        for section in contents
-        for mod in section.get("modules", [])
-        if mod.get("modname") == "forum" and "announcement" in mod.get("name", "").lower()
-    ]
     items = []
-    for forum_id in forums:
-        for d in moodle_client.get_forum_discussions(forum_id):
+    for forum in catalog.announcement_forums(contents):
+        for d in moodle_client.get_forum_discussions(forum["instance"]):
             text, links = to_text(d.get("message", ""))
             items.append({
                 "id": d["discussion"],
@@ -288,7 +282,7 @@ def _announcements(contents: list[dict]) -> list[dict]:
                 "posted": d.get("created", 0),
                 "text": text,
                 "links": links,
-                "attachments": [a.get("filename", "") for a in d.get("attachments") or []],
+                "files": [{"key": f.key, "name": f.name} for f in catalog.announcement_items(forum, d)],
                 "url": f"{moodle_client.MOODLE_URL}/mod/forum/discuss.php?d={d['discussion']}",
             })
     return sorted(items, key=lambda a: a["posted"], reverse=True)
@@ -378,7 +372,10 @@ def view_of(board: dict, announcements: list[dict], now: float | None = None,
     return {
         "deadlines": deadlines,
         "suggestions": sorted(suggestions, key=lambda s: s["due"]),
-        "announcements": [{**a, "unread": a["id"] not in read} for a in announcements],
+        "announcements": [
+            {**a, "unread": a["id"] not in read, "files": [{**f, "saved": f["key"] in saved} for f in a.get("files", [])]}
+            for a in announcements
+        ],
         "checked_at": board["checked_at"],
     }
 
