@@ -54,6 +54,13 @@ ticks, files and login are never touched. Because the app updates itself, you ar
 trusting this repository's maintainer — turn automatic updates off if you'd rather
 review releases first.
 
+## If something doesn't work
+
+Open the menu under your name and press **Problem report…**, then **Copy**, and send
+what you copied (the folder popup has the same button). It holds no password or login
+key, but it does show course and folder names. If the page won't open at all, send the
+file `data/problems.log` from the `LMS-Sync` folder.
+
 ## Your data
 
 Everything stays on your computer, inside `LMS-Sync` (`data/` and `.env`). The `.env`

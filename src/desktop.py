@@ -41,6 +41,22 @@ def _applescript_string(text: str) -> str:
 
 # ---- dialogs -------------------------------------------------------------
 
+def _dialog_result(result: subprocess.CompletedProcess, what: str) -> str | None:
+    """None means the user cancelled. A dialog that never worked must say so,
+    not look like a cancel."""
+    chosen = result.stdout.strip()
+    if not chosen and (result.returncode != 0 or result.stderr.strip()):
+        reason = " ".join(result.stderr.split())[:300] or f"exit code {result.returncode}"
+        raise OSError(f"Windows couldn't open the {what} window: {reason}")
+    return chosen or None
+
+
+# The dialog's owner: on top of the browser, and really shown (fully transparent)
+# so there is a taskbar button to find the window by.
+_ON_TOP = ("$o = New-Object System.Windows.Forms.Form -Property @{TopMost=$true; Opacity=0; ShowInTaskbar=$true; "
+           "StartPosition='CenterScreen'; Text='LMS Sync'}; $o.Show(); $o.Activate(); ")
+
+
 def pick_folder(start: str | None = None) -> str | None:
     """A native "choose a folder" dialog (a web page can't be handed a real
     path by its own picker). None if the user cancelled."""
@@ -50,11 +66,11 @@ def pick_folder(start: str | None = None) -> str | None:
             "Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; "
             "$d.Description = \"Choose this course's folder\"; $d.ShowNewFolderButton = $true; "
             "if ($env:LMS_ARG0) { $d.SelectedPath = $env:LMS_ARG0 }; "
-            "$o = New-Object System.Windows.Forms.Form -Property @{TopMost=$true}; "
+            + _ON_TOP +
             "if ($d.ShowDialog($o) -eq 'OK') { $d.SelectedPath }",
             (start_dir,),
         )
-        return result.stdout.strip() or None
+        return _dialog_result(result, "folder")
     default = f" default location (POSIX file {_applescript_string(start_dir)})" if start_dir else ""
     script = f'tell me to activate\nPOSIX path of (choose folder with prompt "Choose this course\'s folder"{default})'
     result = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=600)
@@ -69,11 +85,11 @@ def pick_file() -> str | None:
         result = _powershell(
             "Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.OpenFileDialog; "
             "$d.Title = 'Choose the file you saved'; if ($env:LMS_ARG0) { $d.InitialDirectory = $env:LMS_ARG0 }; "
-            "$o = New-Object System.Windows.Forms.Form -Property @{TopMost=$true}; "
+            + _ON_TOP +
             "if ($d.ShowDialog($o) -eq 'OK') { $d.FileName }",
             (start_dir,),
         )
-        return result.stdout.strip() or None
+        return _dialog_result(result, "file")
     default = f" default location (POSIX file {_applescript_string(start_dir)})" if start_dir else ""
     script = f'tell me to activate\nPOSIX path of (choose file with prompt "Choose the file you saved"{default})'
     result = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=600)

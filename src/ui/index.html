@@ -212,7 +212,7 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .back { display: none; margin-bottom: 12px; }
   #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg);
-           padding: 9px 16px; border-radius: 99px; display: none; max-width: 80vw; z-index: 9; }
+           padding: 9px 16px; border-radius: 99px; display: none; max-width: 80vw; z-index: 50; }
   /* Narrow window: show either the course list or the opened course, never both stacked
      (stacked, an opened course lands far below a long list and looks like nothing happened). */
   @media (max-width: 900px) {
@@ -249,7 +249,8 @@
   <details id="account"><summary id="status" class="pill">checking…</summary>
     <div class="menu"><button id="relogin">Log in again</button><button id="logout">Log out</button>
       <div class="ver" id="verLabel"></div><button id="checkUpdate">Check for updates</button>
-      <label id="autoRow"><input type="checkbox" id="autoUpdate"> Update automatically</label></div></details>
+      <label id="autoRow"><input type="checkbox" id="autoUpdate"> Update automatically</label>
+      <button data-report>Problem report…</button></div></details>
   <span id="daily" class="pill" style="display:none"></span>
   <span class="spacer"></span>
   <button id="calendarBtn">Calendar</button>
@@ -273,13 +274,43 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const S = { openTerms: new Set(), os: "mac", tab: "files", openAnn: new Set(), openDl: new Set(), drafts: {}, editing: null, addOpen: false, cal: {}, extensionDir: "", courses: [], detail: null, sel: null, current: null, open: new Set(), result: null, saveTimer: null, busy: false };
 
 async function api(path, body) {
-  const res = await fetch(path, body === undefined ? {} : {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let res;
+  try {
+    res = await fetch(path, body === undefined ? {} : {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (e) { throw new Error("LMS Sync isn't answering. Open it again from your Desktop, then reload this page."); }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && data.code === "auth") showBanner("Moodle login expired — renew it to continue.");
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }
+
+/* ---- problem log: what went wrong in the page, and a copyable report ---- */
+function logProblem(message) {
+  fetch("/api/log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }) }).catch(() => {});
+}
+addEventListener("error", e => logProblem(`script error: ${e.message} (line ${e.lineno})`));
+addEventListener("unhandledrejection", e => logProblem(`unhandled: ${e.reason?.message || e.reason}`));
+
+async function showReport() {
+  $("#account").open = false;
+  let report;
+  try { report = (await api("/api/report", {})).report; }
+  catch (err) { report = err.message; }
+  $("#modalBox").innerHTML = `<b>Problem report</b>
+    <p class="muted">Copy this and send it to whoever is helping you. It has no password or login key, but it does show course and folder names.</p>
+    <textarea id="reportText" readonly rows="12" style="width:100%;font:11px/1.4 ui-monospace,Consolas,monospace"></textarea>
+    <div class="row"><button class="primary" id="copyReport">Copy</button><span class="spacer"></span><button data-folder="cancel">Close</button></div>`;
+  $("#reportText").value = report;
+  $("#modalBox").onclick = async e => {
+    if (e.target.dataset.folder) return closeModal();
+    if (e.target.id !== "copyReport") return;
+    try { await navigator.clipboard.writeText(report); toast("Copied. Paste it into your message."); }
+    catch (x) { $("#reportText").select(); toast("Press Ctrl+C (Cmd+C on a Mac) to copy the selected text.", 6000); }
+  };
+  $("#modal").hidden = false;
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-report]")) { e.stopPropagation(); showReport(); } }, true);
 
 function toast(msg, ms = 3500) {
   const t = $("#toast"); t.textContent = msg; t.style.display = "block";
@@ -393,21 +424,26 @@ function askFolder(c) {
     <p class="muted">Choose where its files should go. Syncing starts once it has a folder.</p>
     <p><code>${esc(shortPath(c.suggested_folder))}</code></p>
     <div class="row"><button class="primary" data-folder="suggested">Use this folder</button><button data-folder="browse">Choose another…</button>
-      <span class="spacer"></span><button data-folder="cancel">Cancel</button></div>`;
+      <span class="spacer"></span><button data-folder="cancel">Cancel</button></div>
+    <div class="muted" id="modalNote" style="margin-top:10px" role="status"></div>
+    <div style="margin-top:10px"><button class="cap" data-report>Something not working? Problem report…</button></div>`;
   $("#modal").hidden = false;
+  const note = (text, bad) => { const n = $("#modalNote"); if (n) { n.textContent = text; n.style.color = bad ? "var(--err)" : ""; } };
   $("#modalBox").onclick = async e => {
     const choice = e.target.dataset.folder; if (!choice) return;
+    logProblem(`folder popup: "${choice}" clicked`);
     if (choice === "cancel") return closeModal();
     try {
       let path = c.suggested_folder;
+      note(choice === "browse" ? "A folder window is opening. If you can't see it, check the taskbar or Dock." : "Saving…");
       if (choice === "browse") {
         const r = await api("/api/pick-folder", { start: path.replace(/[\\/][^\\/]*$/, "") });
-        if (!r.path) return;
+        if (!r.path) return note("No folder was chosen.");
         path = r.path;
       }
       await api(`/api/course/${c.id}/folder`, { path });
       closeModal(); await setSyncing(c.id, true);
-    } catch (err) { toast(err.message, 6000); }
+    } catch (err) { note(err.message, true); toast(err.message, 8000); }
   };
 }
 
@@ -995,8 +1031,11 @@ $("#detail").addEventListener("click", async e => {
       if (r.revealed) toast("Shown in its folder — this file type isn't opened automatically.", 6000);
     } else if (S.tab === "board") await boardClick(t);
     else if (t.id === "browse") {
+      logProblem("course page: Browse clicked");
+      toast("A folder window is opening. If you can't see it, check the taskbar or Dock.", 8000);
       const r = await api("/api/pick-folder", { start: $("#folder").value || S.detail.suggested_folder.replace(/[\\/][^\\/]*$/, "") });
       if (r.path) { $("#folder").value = r.path; await saveFolder(); }
+      else toast("No folder was chosen.");
     } else if (t.id === "suggest") { $("#folder").value = S.detail.suggested_folder; await saveFolder(); }
     else if (t.id === "saveFolder") await saveFolder();
     else if (t.id === "download") await download(id);

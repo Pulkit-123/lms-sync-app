@@ -16,6 +16,7 @@ import re
 import secrets
 import shutil
 import threading
+import traceback
 import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,6 +30,7 @@ import browser
 import catalog
 import course_folder
 import desktop
+import diagnostics
 import download
 import engine
 import links
@@ -191,7 +193,9 @@ def set_folder(course_id: int, raw_path: str) -> dict:
     path = Path(raw_path).expanduser()
     if not path.is_absolute():
         raise ValueError(f"Use a full path, like {COURSES_ROOT / 'T8' / 'PRMS'}")
-    if HOME not in path.resolve().parents and path.resolve() != HOME:
+    home, target = HOME.resolve(), path.resolve()  # both resolved: a profile folder can be a link
+    if home not in target.parents and target != home:
+        diagnostics.record(f"folder refused, outside the home folder: {target}")
         raise ValueError("The folder has to be somewhere inside your home folder.")
     name = download.clean_text(_course(course_id).fullname)  # fails fast on an unknown course, before touching disk
     path.mkdir(parents=True, exist_ok=True)
@@ -202,6 +206,7 @@ def set_folder(course_id: int, raw_path: str) -> dict:
         cfg["name"] = name
 
     state.update_course(course_id, change)
+    diagnostics.record(f"course {course_id}: folder saved as {path}")
     return {"folder": str(path)}
 
 
@@ -268,14 +273,31 @@ def dismiss_flags(course_id: int, key: str | None) -> dict:
     return {"ok": True}
 
 
-def pick_folder(start: str | None) -> dict:
-    path = desktop.pick_folder(start)
+_dialog_lock = threading.Lock()  # a second window would only hide behind the first
+
+
+def _dialog(what: str, show) -> dict:
+    """Run a native "choose …" window, logging how it ended: these are the part
+    that differs most from one computer to the next."""
+    if not _dialog_lock.acquire(blocking=False):
+        raise ValueError(f"A {what} window is already open. Look for it on the taskbar or Dock (Alt+Tab / Cmd+Tab).")
+    started = time.time()
+    diagnostics.record(f"{what} window: opening")
+    try:
+        path = show()
+    finally:
+        _dialog_lock.release()
+    diagnostics.record(f"{what} window: {'chose ' + path if path else 'closed with nothing chosen'} "
+                       f"after {time.time() - started:.0f}s")
     return {"path": path} if path else {"cancelled": True}
+
+
+def pick_folder(start: str | None) -> dict:
+    return _dialog("folder", lambda: desktop.pick_folder(start))
 
 
 def pick_file() -> dict:
-    path = desktop.pick_file()
-    return {"path": path} if path else {"cancelled": True}
+    return _dialog("file", desktop.pick_file)
 
 
 def _board_action(course_id: int, action: str, body: dict) -> dict:
@@ -416,11 +438,19 @@ class Handler(BaseHTTPRequestHandler):
         except (moodle_client.NoTokenError, moodle_client.InvalidTokenError):
             self._json({"error": "Moodle login expired", "code": "auth"}, 401)
         except (LookupError, ValueError) as e:
-            self._json({"error": str(e)}, 400)
+            self._fail(400, path, str(e))
         except requests.exceptions.RequestException as e:
-            self._json({"error": f"Can't reach Moodle: {e}", "code": "offline"}, 502)
+            self._fail(502, path, f"Can't reach Moodle: {e}", code="offline")
         except Exception as e:  # noqa: BLE001
-            self._json({"error": f"{type(e).__name__}: {e}"}, 500)
+            self._fail(500, path, f"{type(e).__name__}: {e}", detail=traceback.format_exc())
+
+    def _fail(self, status: int, path: str, message: str, detail: str = "", **extra) -> None:
+        """Tell the page, and leave a trace in the problem log for when it only
+        happens on someone else's computer."""
+        # Moodle file addresses carry the login token; keep it off screen too.
+        message = re.sub(r"(token=)[^&\s'\"]+", r"\1***", message)
+        diagnostics.record(f"{self.command} {path} -> {status} {message}" + (f"\n{detail.rstrip()}" if detail else ""))
+        self._json({"error": message, **extra}, status)
 
     def _route(self, path: str) -> None:
         get, post = self.command == "GET", self.command == "POST"
@@ -489,6 +519,11 @@ class Handler(BaseHTTPRequestHandler):
         if post and path == "/api/open-extension-folder":
             desktop.open_path(str(moodle_client.PROJECT_ROOT / "extension"))
             return self._json({"ok": True})
+        if post and path == "/api/log":  # what happened in the page itself
+            diagnostics.record("page: " + " ".join(str(self._body().get("message", "")).split())[:600])
+            return self._json({"ok": True})
+        if post and path == "/api/report":
+            return self._json({"report": diagnostics.report(RUNNING_VERSION, self.headers.get("User-Agent", ""))})
         if post and path == "/api/pick-folder":
             return self._json(pick_folder(self._body().get("start")))
         if post and path == "/api/sync-all":
@@ -570,6 +605,7 @@ def run(port: int = DEFAULT_PORT, open_browser: bool = True) -> None:
             return
         raise SystemExit(f"Port {port} is in use by something else — try --port.")
     print(f"LMS Sync UI running at {url}  (Ctrl+C to stop)")
+    diagnostics.record(f"app started: version {RUNNING_VERSION}")
     if open_browser:
         threading.Timer(0.5, webbrowser.open, args=(url,)).start()
     try:
