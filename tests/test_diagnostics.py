@@ -3,6 +3,7 @@ import os
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 os.environ.setdefault("LMS_SYNC_DATA", tempfile.mkdtemp())
@@ -30,6 +31,12 @@ class ProblemLogTest(unittest.TestCase):
             diagnostics.record("x" * diagnostics.MAX_BYTES)
         diagnostics.record("last")
         self.assertLess(diagnostics.LOG_PATH.stat().st_size, 2 * diagnostics.MAX_BYTES)
+
+    def test_entries_written_at_the_same_moment_all_survive(self):
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(lambda n: diagnostics.record(f"entry-{n:03d}-end"), range(200)))
+        logged = diagnostics.LOG_PATH.read_text(encoding="utf-8")
+        self.assertEqual([n for n in range(200) if f"entry-{n:03d}-end\n" not in logged], [])
 
 
 if __name__ == "__main__":

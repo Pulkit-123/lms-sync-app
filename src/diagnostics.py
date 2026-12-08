@@ -6,14 +6,18 @@ from __future__ import annotations
 import platform
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 
+import desktop
 import state
 
 LOG_PATH = state.DATA_DIR / "problems.log"
 MAX_BYTES = 200_000
 REPORT_LINES = 150
+# On Windows two appends at the same moment overwrite each other, so one writer at a time:
+_writing = threading.Lock()  # between this app's threads, and the file lock between processes
 
 
 def redact(text: str, home: str | None = None) -> str:
@@ -31,10 +35,11 @@ def record(message: str) -> None:
     line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {redact(message)}\n"
     try:
         LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-        if LOG_PATH.exists() and LOG_PATH.stat().st_size > MAX_BYTES:
-            LOG_PATH.write_bytes(LOG_PATH.read_bytes()[-MAX_BYTES // 2:])
-        with open(LOG_PATH, "a", encoding="utf-8", errors="backslashreplace") as f:
-            f.write(line)
+        with _writing, desktop.file_lock(LOG_PATH.with_suffix(".lock")):
+            if LOG_PATH.exists() and LOG_PATH.stat().st_size > MAX_BYTES:
+                LOG_PATH.write_bytes(LOG_PATH.read_bytes()[-MAX_BYTES // 2:])
+            with open(LOG_PATH, "a", encoding="utf-8", errors="backslashreplace") as f:
+                f.write(line)
     except OSError as e:
         print(f"  x couldn't write the problem log: {e}", file=sys.stderr)
 
