@@ -14,9 +14,8 @@ os.environ.setdefault("LMS_SYNC_DATA", tempfile.mkdtemp())
 SRC = Path(__file__).parent.parent / "src"
 sys.path.insert(0, str(SRC))
 
-import requests  # noqa: E402
-
 import board  # noqa: E402
+import requests  # noqa: E402
 import server  # noqa: E402
 import state  # noqa: E402
 

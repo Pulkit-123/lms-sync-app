@@ -15,9 +15,8 @@ import re
 from dataclasses import dataclass
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse, urlunparse
 
-import requests
-
 import download
+import requests
 
 FILE_EXTENSIONS = {
     ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".csv", ".ppt", ".pptx", ".zip", ".txt", ".png", ".jpg", ".jpeg",
@@ -80,8 +79,8 @@ def download_direct(url: str, timeout: int = 60) -> tuple[str, bytes]:
     """A plain public file link. Raises if what comes back is a web page."""
     r = requests.get(url, timeout=timeout)
     r.raise_for_status()
-    if "text/html" in r.headers.get("content-type", "") and _ext(urlparse(url).path) not in (".htm", ".html"):
+    if "text/html" in r.headers.get("content-type", "").lower() and _ext(urlparse(url).path) not in (".htm", ".html"):
         raise ValueError("the link returned a web page, not a file (it may need a sign-in)")
-    disposition = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";]+)"?', r.headers.get("content-disposition", ""))
+    disposition = re.search(r'filename\*?=(?:UTF-8\'\')?"?([^";]+)"?', r.headers.get("content-disposition", ""), re.IGNORECASE)
     name = unquote(disposition.group(1)) if disposition else os.path.basename(unquote(urlparse(url).path))
     return download.safe_filename(name or "download"), r.content

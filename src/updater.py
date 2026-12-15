@@ -23,10 +23,9 @@ import time
 import zipfile
 from pathlib import Path
 
-import requests
-
 import desktop
 import moodle_client
+import requests
 import state
 
 ROOT = moodle_client.PROJECT_ROOT
@@ -129,12 +128,15 @@ def check(force: bool = False) -> dict:
 
 def _extract(archive: bytes, into: Path) -> Path:
     """Unpack a GitHub source zip (one top folder) safely; returns that folder."""
-    with zipfile.ZipFile(io.BytesIO(archive)) as z:
-        for name in z.namelist():
-            target = (into / name).resolve()
-            if into.resolve() not in target.parents and target != into.resolve():
-                raise UpdateError("The download contains an unsafe path.")
-        z.extractall(into)
+    try:
+        with zipfile.ZipFile(io.BytesIO(archive)) as z:
+            for name in z.namelist():
+                target = (into / name).resolve()
+                if into.resolve() not in target.parents and target != into.resolve():
+                    raise UpdateError("The download contains an unsafe path.")
+            z.extractall(into)
+    except zipfile.BadZipFile as e:
+        raise UpdateError("The download isn't a valid zip archive.") from e
     tops = [p for p in into.iterdir() if p.is_dir()]
     if len(tops) != 1:
         raise UpdateError("The download doesn't look like LMS Sync.")
@@ -154,18 +156,25 @@ def _install_requirements(new: Path) -> None:
     have = (ROOT / "requirements.txt").read_text(encoding="utf-8") if (ROOT / "requirements.txt").exists() else ""
     if wanted.split() == have.split():
         return
-    run = subprocess.run(
-        [sys.executable, "-m", "pip", "install", "-q", "-r", str(new / "requirements.txt")], capture_output=True, text=True)
+    try:
+        run = subprocess.run(
+            [sys.executable, "-m", "pip", "install", "-q", "-r", str(new / "requirements.txt")],
+            capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired as e:
+        raise UpdateError("Installing the new version's dependencies timed out.") from e
     if run.returncode != 0:
         raise UpdateError(f"Couldn't install the new version's dependencies: {run.stderr.strip()[-300:]}")
 
 
 def _smoke_test(new: Path) -> None:
     """The new code must at least import before it replaces the working one."""
-    with tempfile.TemporaryDirectory() as data:
-        env = {**os.environ, "LMS_SYNC_DATA": data, "PYTHONDONTWRITEBYTECODE": "1"}
-        run = subprocess.run([sys.executable, "-c", "import cli, server, updater"], cwd=new / "src", env=env,
-                             capture_output=True, text=True, timeout=120)
+    try:
+        with tempfile.TemporaryDirectory() as data:
+            env = {**os.environ, "LMS_SYNC_DATA": data, "PYTHONDONTWRITEBYTECODE": "1"}
+            run = subprocess.run([sys.executable, "-c", "import cli, server, updater"], cwd=new / "src", env=env,
+                                 capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired as e:
+        raise UpdateError("The new version took too long to start.") from e
     if run.returncode != 0:
         raise UpdateError(f"The new version doesn't start: {run.stderr.strip()[-300:]}")
 

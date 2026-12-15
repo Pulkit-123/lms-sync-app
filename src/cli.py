@@ -21,12 +21,11 @@ import sys
 import time
 from pathlib import Path
 
-import requests
-
 import board
 import desktop
 import engine
 import moodle_client
+import requests
 import server
 import state
 import updater

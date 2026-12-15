@@ -96,9 +96,12 @@ def _fetch_watermarked(context, jobs: list[Job], timeout_ms: int = 15000) -> Out
         except Exception as e:  # noqa: BLE001
             out.errors[job.key] = str(e)
             continue
-        if _is_login(response.url):
+        if _is_login(response.url) or response.status in (401, 403):
             expired = True
             out.needs_login.add(job.key)
+            continue
+        if response.status >= 400:
+            out.errors[job.key] = f"HTTP {response.status}"
             continue
         filename = unquote(response.url.split("/")[-1].split("?")[0]) or f"watermarked-{job.key}"
         out.results[job.key] = (filename, response.body())
@@ -111,8 +114,11 @@ def _fetch_sharepoint(context, job: Job, timeout_ms: int = 30000) -> Outcome:
     target = links.classify(job.url)
     try:
         response = context.request.get(links.sharepoint_download_url(job.url, target.path), timeout=timeout_ms)
-        if _is_login(response.url) or "text/html" in response.headers.get("content-type", ""):
+        ctype = response.headers.get("content-type", "").lower()
+        if _is_login(response.url) or response.status in (401, 403) or "text/html" in ctype:
             out.needs_login.add(job.key)
+        elif response.status >= 400:
+            out.errors[job.key] = f"HTTP {response.status}"
         else:
             out.results[job.key] = (download.safe_filename(target.filename), response.body())
     except Exception as e:  # noqa: BLE001

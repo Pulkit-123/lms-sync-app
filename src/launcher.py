@@ -8,9 +8,8 @@ import time
 import webbrowser
 from pathlib import Path
 
-import requests
-
 import desktop
+import requests
 import updater
 
 SRC = Path(__file__).parent

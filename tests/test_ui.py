@@ -12,9 +12,8 @@ from pathlib import Path
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS.parent / "src"))
 
-import requests  # noqa: E402
-
 import desktop  # noqa: E402
+import requests  # noqa: E402
 
 try:
     from playwright.sync_api import Error as BrowserError, sync_playwright

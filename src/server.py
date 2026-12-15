@@ -16,14 +16,12 @@ import re
 import secrets
 import shutil
 import threading
-import traceback
 import time
+import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
-
-import requests
 
 import board
 import browser
@@ -35,6 +33,7 @@ import download
 import engine
 import links
 import moodle_client
+import requests
 import state
 import updater
 
@@ -59,13 +58,18 @@ def extension_token() -> str:
     can't read it (cross-origin reads of 127.0.0.1 are opaque, and the Host
     check blocks DNS rebinding)."""
     try:
-        return TOKEN_PATH.read_text(encoding="utf-8").strip()
+        existing = TOKEN_PATH.read_text(encoding="utf-8").strip()
+        if existing:
+            return existing
     except FileNotFoundError:
-        TOKEN_PATH.parent.mkdir(parents=True, exist_ok=True)
-        token = secrets.token_urlsafe(24)
-        TOKEN_PATH.write_text(token, encoding="utf-8")
-        os.chmod(TOKEN_PATH, 0o600)
-        return token
+        pass
+    TOKEN_PATH.parent.mkdir(parents=True, exist_ok=True)
+    token = secrets.token_urlsafe(24)
+    fd = os.open(TOKEN_PATH, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(token)
+    os.chmod(TOKEN_PATH, 0o600)
+    return token
 
 
 _capture_lock = threading.Lock()  # one visible capture window at a time (it owns the browser profile)
@@ -393,7 +397,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "lms-sync"
 
     def log_message(self, fmt, *args):  # quiet
-        pass
+        _ = (fmt, args)
 
     def _send(self, code: int, body: bytes, ctype: str) -> None:
         self.send_response(code)
@@ -427,7 +431,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def _body(self) -> dict:
         length = int(self.headers.get("Content-Length") or 0)
-        return json.loads(self.rfile.read(length) or b"{}")
+        if length < 0 or length > MAX_UPLOAD:
+            raise ValueError("Invalid Content-Length.")
+        data = json.loads(self.rfile.read(length) or b"{}")
+        if not isinstance(data, dict):
+            raise TypeError("Expected a JSON object.")
+        return data
 
     def _dispatch(self) -> None:
         if not self._allowed():
@@ -437,7 +446,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._route(path)
         except (moodle_client.NoTokenError, moodle_client.InvalidTokenError):
             self._json({"error": "Moodle login expired", "code": "auth"}, 401)
-        except (LookupError, ValueError) as e:
+        except (LookupError, TypeError, ValueError) as e:
             self._fail(400, path, str(e))
         except requests.exceptions.RequestException as e:
             self._fail(502, path, f"Can't reach Moodle: {e}", code="offline")

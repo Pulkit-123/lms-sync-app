@@ -230,7 +230,19 @@ def get_submission_files(assign_id: int) -> dict:
 
 
 def download_via_wstoken(fileurl: str) -> bytes:
+    if not WSTOKEN:
+        raise NoTokenError()
     sep = "&" if "?" in fileurl else "?"
     resp = requests.get(f"{fileurl}{sep}token={WSTOKEN}", timeout=60)
     resp.raise_for_status()
+    ctype = resp.headers.get("content-type", "").lower()
+    if "application/json" in ctype or resp.content.lstrip().startswith(b"{"):
+        try:
+            data = resp.json()
+        except ValueError:
+            data = None
+        if isinstance(data, dict) and (data.get("exception") or data.get("errorcode")):
+            if data.get("errorcode") == "invalidtoken":
+                raise InvalidTokenError(data.get("error") or data.get("message"))
+            raise RuntimeError(f"Moodle file error: {data.get('error') or data.get('message')}")
     return resp.content
