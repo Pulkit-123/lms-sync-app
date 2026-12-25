@@ -43,7 +43,8 @@ class ServerSecurityBugfixTest(unittest.TestCase):
             resp = requests.get(f"{self.base}/api/ext/courses", timeout=5)
             self.assertEqual(resp.status_code, 403)
             self.assertTrue(server.extension_token())
-            self.assertEqual(token_file.stat().st_mode & 0o777, 0o600)
+            if os.name != "nt":  # Windows has no owner-only mode bits
+                self.assertEqual(token_file.stat().st_mode & 0o777, 0o600)
 
     def test_non_dict_json_body_returns_400_not_500(self):
         resp = requests.post(
