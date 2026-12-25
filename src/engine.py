@@ -2,7 +2,7 @@
 
 Deliberately dumb about layout: files keep their Moodle name, and the only
 placement rule is mirroring Moodle's own sections —
-<course folder>/Moodle/<Section name>/ (or flat in the course folder when
+<course folder>/Moodle/<Section name>/[<Moodle folder>/...] (or flat in the course folder when
 the course's "organize" setting is off). The user moves files wherever they
 like afterwards. What keeps that from causing re-downloads is state.py
 remembering items by Moodle's own ids — not where they ended up — so the
@@ -92,10 +92,11 @@ def _unique_path(dest: Path, name: str, module_name: str) -> Path:
     return dest / f"{stem} ({n}){ext}"
 
 
-def _target_dir(dest: Path, section_name: str, organize: bool) -> Path:
+def _target_dir(dest: Path, section_name: str, organize: bool, folders: list[str]) -> Path:
     if not organize:
         return dest
-    return dest / MOODLE_DIR / (download.safe_filename(section_name, max_bytes=desktop.MAX_FOLDER_BYTES) or "Section")
+    parts = [download.safe_filename(p, max_bytes=desktop.MAX_FOLDER_BYTES) for p in (section_name or "Section", *folders)]
+    return dest.joinpath(MOODLE_DIR, *parts)
 
 
 def _updated_name(name: str) -> str:
@@ -282,7 +283,7 @@ def _run_plan(course_id: int, plan: _Plan, fetched: browser.Outcome) -> None:
                 except Exception as e:  # noqa: BLE001 — the page itself is still worth having
                     summary.errors.append(f"{item.name}: couldn't turn it into a PDF ({str(e).splitlines()[0][:150]}) — saved the web page instead")
 
-            folder = _target_dir(plan.dest, section_name, plan.organize)
+            folder = _target_dir(plan.dest, section_name, plan.organize, item.folders)
             target = _unique_path(folder, _updated_name(name) if is_update else name, item.module_name)
             download.place_atomically(content, target, expected_size=expected, allow_html=allow_html)
             # Moodle's own size is what later syncs compare against — except
@@ -321,7 +322,7 @@ def save_link_file(course_id: int, item_key: str, filename: str, content: bytes)
         item, section = found
         dest = Path(cfg["folder"])
         course_folder.prepare(dest, cfg["name"], course_id)
-        target = _unique_path(_target_dir(dest, section.name, cfg["organize"]), download.safe_filename(filename), item.module_name)
+        target = _unique_path(_target_dir(dest, section.name, cfg["organize"], item.folders), download.safe_filename(filename), item.module_name)
         download.place_atomically(content, target, allow_html=target.suffix.lower() in (".html", ".htm", ".mhtml"))
         _record(course_id, item, target.name, len(content), False)
         if item.kind == "watermarked" or links.needs_login(item.fileurl):

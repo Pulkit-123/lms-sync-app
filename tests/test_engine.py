@@ -67,6 +67,18 @@ class EngineTest(unittest.TestCase):
     def test_default_is_section_folders_and_flat_is_opt_out(self):
         self.assertTrue(state.get_course(987654)["organize"])
 
+    def test_moodle_folder_keeps_its_name_and_subfolders(self):
+        files = [{"type": "file", "filename": "Notes.pdf", "filepath": path, "fileurl": f"https://x/{i}", "filesize": 10}
+                 for i, path in enumerate(["/", "/Week 1/", "/../"])]
+        items = catalog._module_items({"id": 5, "modname": "folder", "name": "Tutorials", "contents": files}, {})
+        self.assertEqual([i.key for i in items], ["mod:5:Notes (1).pdf", "mod:5:Notes (2).pdf", "mod:5:Notes (3).pdf"])
+        self.sections = [catalog.Section("s1", "Week 1", items)]
+        state.update_course(CID, lambda c: c.update(organize=True, selection={"course": True, "sections": [], "items": [], "excluded": ["announcements"]}))
+        engine.sync_course(CID)
+        saved = sorted(p.relative_to(self.dest).as_posix() for p in (self.dest / "Moodle").rglob("*.pdf"))
+        self.assertEqual(saved, ["Moodle/Week 1/Tutorials/Notes.pdf", "Moodle/Week 1/Tutorials/Week 1/Notes.pdf",
+                                 "Moodle/Week 1/Tutorials/unnamed/Notes.pdf"])
+
     def test_sections_become_folders_under_moodle(self):
         state.update_course(CID, lambda c: c.update(organize=True))
         self.sections = [

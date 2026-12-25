@@ -46,6 +46,7 @@ class Item:
     fileurl: str = ""
     inline: str = ""
     note: str = ""  # the activity's description on Moodle (shown once, on its first item)
+    folders: list[str] = field(default_factory=list)  # Moodle folder the file sits in, outermost first
 
 
 @dataclass
@@ -77,6 +78,21 @@ def _local_names(module_name: str, filenames: list[str]) -> list[str]:
         else:
             out.append(fn)
     return [download.safe_filename(x) for x in out]
+
+
+def _folder_names(mname: str, files: list[dict]) -> tuple[list[list[str]], list[str]]:
+    """For a Moodle folder: where each file sits (the folder's own name, then
+    any sub-folders) and its local name. Names only need numbering when they
+    repeat inside the same sub-folder."""
+    paths = [[part for part in (f.get("filepath") or "/").split("/") if part] for f in files]
+    groups: dict[tuple, list[int]] = {}
+    for i, path in enumerate(paths):
+        groups.setdefault(tuple(path), []).append(i)
+    names = [""] * len(files)
+    for members in groups.values():
+        for i, name in zip(members, _local_names(mname, [files[i]["filename"] for i in members])):
+            names[i] = name
+    return [[mname or "Folder", *map(download.clean_text, path)] for path in paths], names
 
 
 def _section_name(sec: dict) -> str:
@@ -113,10 +129,12 @@ def _module_items(mod: dict, assigns: dict[int, dict]) -> list[Item]:
             c for c in (mod.get("contents") or []) if c.get("type") == "file" and c.get("fileurl")
         ]
 
-    names = _local_names(mname, [f["filename"] for f in files])
+    # Keys keep the old course-wide numbering so nothing already downloaded is fetched again.
+    keys = _local_names(mname, [f["filename"] for f in files])
+    folders, names = _folder_names(mname, files) if modname == "folder" else ([[] for _ in files], keys)
     return [
         Item(
-            key=f"mod:{mid}:{name}",
+            key=f"mod:{mid}:{key}",
             name=name,
             size=f.get("filesize", 0),
             timemodified=f.get("timemodified", 0),
@@ -125,8 +143,9 @@ def _module_items(mod: dict, assigns: dict[int, dict]) -> list[Item]:
             module_name=mname,
             modname=modname,
             fileurl=f["fileurl"],
+            folders=inside,
         )
-        for f, name in zip(files, names)
+        for f, key, name, inside in zip(files, keys, names, folders)
     ]
 
 
