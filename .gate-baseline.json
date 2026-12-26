@@ -1,0 +1,2098 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "check": "complexipy",
+      "path": "scripts/make_extension_icons.py",
+      "name": "render",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "scripts/publish_release.py",
+      "name": "main",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/board.py",
+      "name": "refresh",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/board.py",
+      "name": "spot_dates",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/board.py",
+      "name": "view_of",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/catalog.py",
+      "name": "sections_from",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/cli.py",
+      "name": "cmd_daily",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/engine.py",
+      "name": "_run_plan",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/moodle_client.py",
+      "name": "get_submission_files",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "src/server.py",
+      "name": "Handler::_route",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "complexipy",
+      "path": "tests/fake_github.py",
+      "name": "make_zip",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "scripts/publish_release.py",
+      "name": "EXE001 Shebang is present but file is not executable",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "scripts/publish_release.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/board.py",
+      "name": "RUF012 Mutable default value for class attribute",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/browser.py",
+      "name": "F401 `moodle_client.MOODLE_URL` imported but unused",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/browser.py",
+      "name": "F401 `os` imported but unused",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/browser.py",
+      "name": "F401 `time` imported but unused",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/browser.py",
+      "name": "S110 `try`-`except`-`pass` detected, consider logging the exception",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/browser.py",
+      "name": "UP037 Remove quotes from type annotation",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/catalog.py",
+      "name": "S112 `try`-`except`-`continue` detected, consider logging the exception",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/cli.py",
+      "name": "EXE001 Shebang is present but file is not executable",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/cli.py",
+      "name": "PLW1510 `subprocess.run` without explicit `check` argument",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/cli.py",
+      "name": "SIM115 Use a context manager for opening files",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/desktop.py",
+      "name": "PLW1510 `subprocess.run` without explicit `check` argument",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/desktop.py",
+      "name": "PLW1510 `subprocess.run` without explicit `check` argument",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "src/desktop.py",
+      "name": "PLW1510 `subprocess.run` without explicit `check` argument",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "src/desktop.py",
+      "name": "UP012 Unnecessary UTF-8 `encoding` argument to `encode`",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/desktop.py",
+      "name": "UP012 Unnecessary UTF-8 `encoding` argument to `encode`",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "src/engine.py",
+      "name": "F401 `shutil` imported but unused",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/engine.py",
+      "name": "I001 Import block is un-sorted or un-formatted",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/launcher.py",
+      "name": "SIM115 Use a context manager for opening files",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/server.py",
+      "name": "I001 Import block is un-sorted or un-formatted",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/state.py",
+      "name": "UP035 Import from `collections.abc` instead: `Callable`",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/updater.py",
+      "name": "PLW1510 `subprocess.run` without explicit `check` argument",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "src/updater.py",
+      "name": "PLW1510 `subprocess.run` without explicit `check` argument",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/ci_smoke.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/fake_app.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/fake_app.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/fake_app.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_board.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_board.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_board.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_board.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E731`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_board.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E731`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_diagnostics.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_dialogs.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_dialogs.py",
+      "name": "SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "I001 Import block is un-sorted or un-formatted",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 4
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 5
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 6
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E731`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_engine.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E731`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_login.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_login.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_login.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_server.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_server.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_server.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_server.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_syncing.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_syncing.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_syncing.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_syncing.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_syncing.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 4
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_syncing.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 5
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_ui.py",
+      "name": "I001 Import block is un-sorted or un-formatted",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_ui.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_ui.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_updater.py",
+      "name": "I001 Import block is un-sorted or un-formatted",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_updater.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_updater.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "ruff",
+      "path": "tests/test_updater.py",
+      "name": "RUF100 Unused `noqa` directive (non-enabled: `E402`)",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "scripts/publish_release.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "src/board.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "src/browser.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "src/browser.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "src/browser.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "src/browser.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "silenced",
+      "path": "src/engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "src/engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "src/server.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/ci_smoke.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/fake_app.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/fake_app.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/fake_app.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_board.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_board.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_board.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_board.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_board.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 4
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_diagnostics.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_dialogs.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 4
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 5
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 6
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 7
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_engine.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 8
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_login.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_login.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_login.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_server.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_server.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_server.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_server.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_syncing.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_syncing.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_syncing.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_syncing.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 3
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_syncing.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 4
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_syncing.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 5
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_ui.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_ui.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_updater.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 0
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_updater.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 1
+    },
+    {
+      "check": "silenced",
+      "path": "tests/test_updater.py",
+      "name": "noqa",
+      "kind": "",
+      "ordinal": 2
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_internal/network/xmlrpc.py",
+      "name": "SizedBuffer",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_internal/network/xmlrpc.py",
+      "name": "_HostType",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_internal/network/xmlrpc.py",
+      "name": "_Marshallable",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "ContentTooShortError",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "ContentTooShortError",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "HTTPBasicAuthHandler",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "HTTPBasicAuthHandler",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "HTTPPasswordMgr",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "HTTPPasswordMgr",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "HTTPRedirectHandler",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "HTTPRedirectHandler",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "build_opener",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "build_opener",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "file_type",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "file_type",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "htmlentitydefs",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "htmlentitydefs",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "splittype",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "splittype",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "urllib2",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "urllib2",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "urlretrieve",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py",
+      "name": "urlretrieve",
+      "kind": "import",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/pygments/lexer.py",
+      "name": "",
+      "kind": "unreachable code after 'try'",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/pygments/token.py",
+      "name": "memo",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/requests/compat.py",
+      "name": "quote_plus",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/requests/compat.py",
+      "name": "unquote_plus",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/requests/compat.py",
+      "name": "urldefrag",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/resolvelib/providers.py",
+      "name": "__other",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__hint",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__limit",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__lines",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__n",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__offset",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__size",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__t",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__traceback",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__value",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/rich/_null_file.py",
+      "name": "__whence",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/urllib3/contrib/pyopenssl.py",
+      "name": "err_depth",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/urllib3/contrib/pyopenssl.py",
+      "name": "how",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/urllib3/contrib/pyopenssl.py",
+      "name": "return_code",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/pip/_vendor/urllib3/response.py",
+      "name": "output_buffer_limit",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "acceptDownloads",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "acceptDownloads",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "baseURL",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "baseURL",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "bypassCSP",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "bypassCSP",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "defaultBrowserType",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "defaultBrowserType",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "deviceScaleFactor",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "deviceScaleFactor",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "extraHTTPHeaders",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "extraHTTPHeaders",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "hasTouch",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "hasTouch",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "httpCredentials",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "httpCredentials",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "isMobile",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "isMobile",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "javaScriptEnabled",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "javaScriptEnabled",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "noViewport",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "noViewport",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "recordVideoDir",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "recordVideoDir",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "recordVideoSize",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "recordVideoSize",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "serviceWorkers",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "serviceWorkers",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "strictSelectors",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "strictSelectors",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "timezoneId",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "timezoneId",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "userAgent",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "userAgent",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser.py",
+      "name": "workspaceDir",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "acceptDownloads",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "artifactsDir",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "artifactsDir",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "artifactsDir",
+      "kind": "variable",
+      "ordinal": 2
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "baseURL",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "bypassCSP",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "chromiumSandbox",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "chromiumSandbox",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "deviceScaleFactor",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "downloadsPath",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "downloadsPath",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "endpointURL",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "executablePath",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "executablePath",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "extraHTTPHeaders",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "firefoxUserPrefs",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "firefoxUserPrefs",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "handleSIGHUP",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "handleSIGHUP",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "handleSIGINT",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "handleSIGINT",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "handleSIGTERM",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "handleSIGTERM",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "hasTouch",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "httpCredentials",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "ignoreDefaultArgs",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "ignoreDefaultArgs",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "isLocal",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "isMobile",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "javaScriptEnabled",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "noDefaults",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "noViewport",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "recordVideoDir",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "recordVideoSize",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "serviceWorkers",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "strictSelectors",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "timezoneId",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_browser_type.py",
+      "name": "userAgent",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_credentials.py",
+      "name": "privateKey",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_credentials.py",
+      "name": "publicKey",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_credentials.py",
+      "name": "rpId",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_credentials.py",
+      "name": "rpId",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_credentials.py",
+      "name": "userHandle",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_dialog.py",
+      "name": "promptText",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_element_handle.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_element_handle.py",
+      "name": "maskColor",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_element_handle.py",
+      "name": "omitBackground",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_fetch.py",
+      "name": "baseURL",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_fetch.py",
+      "name": "extraHTTPHeaders",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_fetch.py",
+      "name": "httpCredentials",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_fetch.py",
+      "name": "userAgent",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_frame.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_frame.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_frame.py",
+      "name": "sourcePosition",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_frame.py",
+      "name": "targetPosition",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_input.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_input.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_input.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 2
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_input.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 3
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_input.py",
+      "name": "deltaX",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_input.py",
+      "name": "deltaY",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_local_utils.py",
+      "name": "harFile",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_local_utils.py",
+      "name": "harId",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_local_utils.py",
+      "name": "harId",
+      "kind": "variable",
+      "ordinal": 1
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_local_utils.py",
+      "name": "isNavigationRequest",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_local_utils.py",
+      "name": "traceName",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_local_utils.py",
+      "name": "zipFile",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_locator.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_locator.py",
+      "name": "maskColor",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_locator.py",
+      "name": "omitBackground",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_locator.py",
+      "name": "sourcePosition",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_locator.py",
+      "name": "targetPosition",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "clickCount",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "displayHeaderFooter",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "footerTemplate",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "fullPage",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "headerTemplate",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "maskColor",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "omitBackground",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "pageRanges",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "preferCSSPageSize",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "printBackground",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "sourcePosition",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_page.py",
+      "name": "targetPosition",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/playwright/_impl/_screencast.py",
+      "name": "fontSize",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/requests/compat.py",
+      "name": "quote_plus",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/requests/compat.py",
+      "name": "unquote_plus",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/requests/compat.py",
+      "name": "urldefrag",
+      "kind": "import",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/send2trash/win/IFileOperationProgressSink.py",
+      "name": "hr_delete",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/typing_extensions.py",
+      "name": "memo",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/typing_extensions.py",
+      "name": "ndigits",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/urllib3/contrib/pyopenssl.py",
+      "name": "err_depth",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/urllib3/contrib/pyopenssl.py",
+      "name": "how",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/urllib3/contrib/pyopenssl.py",
+      "name": "return_code",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": ".venv/lib/python3.14/site-packages/urllib3/response.py",
+      "name": "output_buffer_limit",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": "tests/test_board.py",
+      "name": "aid",
+      "kind": "variable",
+      "ordinal": 0
+    },
+    {
+      "check": "vulture",
+      "path": "tests/test_board.py",
+      "name": "fid",
+      "kind": "variable",
+      "ordinal": 0
+    }
+  ]
+}

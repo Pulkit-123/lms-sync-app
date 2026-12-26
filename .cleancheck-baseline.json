@@ -1,0 +1,104 @@
+{
+  "findings": [
+    {
+      "path": "scripts/make_extension_icons.py",
+      "rule": "NEST_DEEP",
+      "name": "render"
+    },
+    {
+      "path": "scripts/publish_release.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "main"
+    },
+    {
+      "path": "src/board.py",
+      "rule": "FILE_LONG",
+      "name": "<file>"
+    },
+    {
+      "path": "src/board.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "spot_dates"
+    },
+    {
+      "path": "src/board.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "view_of"
+    },
+    {
+      "path": "src/browser.py",
+      "rule": "BROAD_EXCEPT",
+      "name": "fetch_public#1"
+    },
+    {
+      "path": "src/browser.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "fetch_public"
+    },
+    {
+      "path": "src/browser.py",
+      "rule": "NEST_DEEP",
+      "name": "fetch_public"
+    },
+    {
+      "path": "src/catalog.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "_module_items"
+    },
+    {
+      "path": "src/catalog.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "sections_from"
+    },
+    {
+      "path": "src/cli.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "cmd_daily"
+    },
+    {
+      "path": "src/cli.py",
+      "rule": "FUNC_LONG",
+      "name": "cmd_daily"
+    },
+    {
+      "path": "src/engine.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "_run_plan"
+    },
+    {
+      "path": "src/engine.py",
+      "rule": "FUNC_LONG",
+      "name": "_run_plan"
+    },
+    {
+      "path": "src/engine.py",
+      "rule": "NEST_DEEP",
+      "name": "_run_plan"
+    },
+    {
+      "path": "src/server.py",
+      "rule": "FILE_LONG",
+      "name": "<file>"
+    },
+    {
+      "path": "src/server.py",
+      "rule": "FUNC_COMPLEX",
+      "name": "Handler._route"
+    },
+    {
+      "path": "src/server.py",
+      "rule": "FUNC_LONG",
+      "name": "Handler._route"
+    },
+    {
+      "path": "tests/ci_smoke.py",
+      "rule": "FUNC_LONG",
+      "name": "main"
+    },
+    {
+      "path": "tests/test_engine.py",
+      "rule": "ARGS_MANY",
+      "name": "item"
+    }
+  ]
+}
