@@ -109,6 +109,29 @@ class EngineTest(unittest.TestCase):
         self.assertEqual((it.kind, it.key, it.name, it.fileurl), ("link", "link:1", "Course Pack", "https://x.sharepoint.com/pack.pdf"))
         self.assertEqual(catalog._module_items({**mod, "contents": []}, {}), [])  # no target -> nothing to save
 
+    def test_links_written_in_course_text_become_link_items(self):
+        moodle = catalog.moodle_client.MOODLE_URL
+        label = {"id": 9, "modname": "label", "name": "Reading links", "description": (
+            '<a href="https://a.example/ant-group-debut-suspended-149475">https://a.example/ant-group-debut-suspended-149475</a>'
+            '<a href="https://share.example/x1">https://share.example/x1</a> <a href="https://b.example/p">The paper</a>'
+            f'<a href="{moodle}/course/view.php?id=1">back</a><a href="mailto:a@b.c">mail</a>'
+            '<p>Also https://c.example/d. And https://url.example/already</p>')}
+        url = {"id": 2, "modname": "url", "name": "Already", "contents": [{"type": "url", "fileurl": "https://url.example/already"}]}
+        contents = [{"id": 4, "section": 1, "name": "Reading", "summary": '<a href="https://s.example/">Site</a>',
+                     "modules": [label, url]}]
+        (section,) = catalog.sections_from(contents, {})
+        self.assertEqual([i.name for i in section.items], [
+            "Site", "Ant group debut suspended", "Reading links (share.example)", "The paper",
+            "Reading links (c.example)", "Already"])
+        self.assertEqual(len({i.key for i in section.items}), 6)
+        self.assertEqual({i.kind for i in section.items}, {"link"})
+
+    def test_wrapped_and_id_like_links_get_the_real_address_and_a_readable_name(self):
+        markup = ('<a href="https://ind01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcolab.example%2Fdrive%2F1PZi-mjj-UxT&data=x">'
+                  'Colab Link-https://colab.example</a>')
+        (it,) = catalog._text_links(markup, "3", 3, "Session 6\n\nColab", "label", set())
+        self.assertEqual((it.fileurl, it.name), ("https://colab.example/drive/1PZi-mjj-UxT", "Session 6 Colab (colab.example)"))
+
     def test_book_chapters_and_duplicates_get_distinct_names(self):
         names = catalog._local_names("Videos", ["index.html", "index.html", "Data.xlsx", "Data.xlsx", "Solo.pdf"])
         self.assertEqual(names, ["Videos (1).html", "Videos (2).html", "Data (1).xlsx", "Data (2).xlsx", "Solo.pdf"])

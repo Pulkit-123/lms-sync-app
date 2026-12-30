@@ -10,7 +10,9 @@ Item kinds:
   watermarked      a filewithwatermark module — no API, needs a browser session
   link             a Moodle "URL" resource (article, course pack, website):
                    `fileurl` is where it points. What gets saved depends on
-                   links.classify — the file itself, or a PDF snapshot of the page
+                   links.classify — the file itself, or a PDF snapshot of the page.
+                   Also every web link written into the course page's text (text
+                   blocks, activity descriptions, section summaries)
   submission-file  a file the student (or their group) turned in
   submission-text  an online-text submission, saved as .html
 
@@ -19,11 +21,14 @@ the Announcements forum and are listed as one extra "Announcements" section.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from urllib.parse import parse_qs, unquote, urlparse
 
 import download
 import moodle_client
@@ -202,6 +207,54 @@ def _note_of(mod: dict) -> str:
     return " ".join(download.clean_text(mod.get("description", "")).split())[:600]
 
 
+_BARE_URL = re.compile(r"https?://[^\s<>\"']+")
+_ANCHOR = re.compile(r"<a\b.*?</a>", re.IGNORECASE | re.DOTALL)
+
+
+def _link_name(label: str, url: str, context: str) -> str:
+    """What to call a link written in text: its wording, else (when the wording
+    is just the address) the words in the address, else where it was found."""
+    context = " ".join(re.sub(r"\S*https?\b.*", "", context, flags=re.DOTALL).split())[:60]  # text blocks are named from their own text
+    if label and not _BARE_URL.search(label):
+        return label[:120]
+    parts = urlparse(url)
+    slug = os.path.splitext(unquote(parts.path).rstrip("/").rsplit("/", 1)[-1])[0]
+    words = re.sub(r"[-_ ]+\d{5,}$", "", slug).replace("-", " ").replace("_", " ").strip()
+    if len(words.split()) >= 3 and slug == slug.lower():  # capitals mean an ID, not words
+        return words[:1].upper() + words[1:120]
+    return f"{context} ({(parts.hostname or 'link').removeprefix('www.')})"
+
+
+def _unwrapped(url: str) -> str:
+    """The real address behind an Outlook "safelinks" wrapper (pasted from email)."""
+    parts = urlparse(url)
+    if (parts.hostname or "").endswith(".safelinks.protection.outlook.com"):
+        return (parse_qs(parts.query).get("url") or [url])[0]
+    return url
+
+
+def _text_links(markup: str, key: str, module_id: int, context: str, modname: str, seen: set[str]) -> list[Item]:
+    """The web links written into a piece of course-page text, as link items.
+    Links back into Moodle are navigation or embedded files, not reading."""
+    import board  # here because board imports this module
+
+    found = [(a["url"], a["label"]) for a in board.to_text(markup)[1]]
+    # Bare addresses only outside hyperlinks: two adjacent ones would read as one.
+    unlinked = board.to_text(_ANCHOR.sub(" ", markup or ""))[0]
+    found += [(url.rstrip(".,;:!?)]}"), "") for url in _BARE_URL.findall(unlinked)]
+    moodle = urlparse(moodle_client.MOODLE_URL).hostname
+    items = []
+    for raw, label in found:
+        url = _unwrapped(raw)
+        if url in seen or urlparse(url).hostname in (None, moodle):
+            continue
+        seen.add(url)
+        name = _link_name(" ".join(label.split()), url, context)
+        digest = hashlib.sha1(url.encode("utf-8")).hexdigest()[:10]
+        items.append(Item(f"link:{key}:{digest}", name, 0, 0, "link", module_id, context, modname, fileurl=url))
+    return items
+
+
 def sections_from(contents: list[dict], assigns: dict[int, dict]) -> list[Section]:
     """Moodle's course structure as downloadable sections (pure). A nested
     "subsection" comes from Moodle as just another section at the end of the
@@ -217,12 +270,25 @@ def sections_from(contents: list[dict], assigns: dict[int, dict]) -> list[Sectio
                     pass
 
     built: dict[str, Section] = {}
+    # Links already listed, so a "URL" resource isn't repeated by text that mentions it.
+    seen = {
+        item.fileurl
+        for sec in contents
+        for mod in sec.get("modules", [])
+        if mod.get("modname") == "url" and mod.get("uservisible") is not False
+        for item in _module_items(mod, assigns)
+    }
     for sec in contents:
-        items = []
+        if sec.get("uservisible") is False:
+            items = []
+        else:
+            items = _text_links(sec.get("summary", ""), f"s{sec['id']}", 0, _section_name(sec), "section", seen)
         for mod in sec.get("modules", []):
             if mod.get("uservisible") is False:
                 continue
+            mid, mname = mod["id"], download.clean_text(mod.get("name", ""))
             found = _module_items(mod, assigns)
+            found += _text_links(mod.get("description", ""), str(mid), mid, mname, mod.get("modname", ""), seen)
             if found:
                 found[0].note = _note_of(mod)
             items.extend(found)
